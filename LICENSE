@@ -1,128 +1,16 @@
 ===============================================================================
-  Platform_Analysis_CoIP-MS-AP-MS — LICENCE / LICENCA
+  Platform_Analysis_CoIP-MS-AP-MS — LICENÇA DE USO CIENTÍFICO / SCIENTIFIC USE LICENCE
 
-  This file contains the same licence in two languages.
-  Este arquivo traz a mesma licenca em dois idiomas.
-
-    Part 1 — English translation, for convenience.
-    Parte 2 — Texto em portugues.
-
-  IN CASE OF ANY DIVERGENCE BETWEEN THE TWO, THE PORTUGUESE TEXT PREVAILS.
-  EM CASO DE DIVERGENCIA ENTRE AS DUAS, PREVALECE O TEXTO EM PORTUGUES.
-
-  The Portuguese version is the one adopted by the Author: it refers to Brazilian
-  Law no. 9.609/98 and no. 9.610/98 and elects the courts of Rio de Janeiro, and
-  it is the text published with version 1.0.0. The English version is a courtesy
-  translation and creates no rights beyond those granted by the Portuguese text.
+  Parte 1 — Texto em português (prevalece em caso de divergência).
+  Part 2 — English courtesy translation (the Portuguese text prevails).
 ===============================================================================
 
-
 ===============================================================================
-  PART 1 — ENGLISH (courtesy translation; the Portuguese text below prevails)
-===============================================================================
-
-LICENSE — Platform_Analysis_CoIP-MS-AP-MS
-Version 1.0, November 2026
-
-Copyright (c) 2026 Luiz Dione Barbosa De-Melo (De-Melo, L.D.B.)
-Federal Institute of Education, Science and Technology of Rio de Janeiro (IFRJ), Brazil
-ORCID 0000-0003-2445-9943 · luiz.melo@ifrj.edu.br
-https://github.com/luizdione/Platform_Analysis_CoIP-MS-AP-MS
-
-SUMMARY (does not replace the terms below)
-  • Personal use and use in teaching: free, no permission needed.
-  • Use in research: allowed only with the author's PRIOR WRITTEN AUTHORIZATION, by e-mail.
-  • Commercial use: not allowed.
-  • Redistribution, modification and derivative works: not allowed.
-
-1. DEFINITIONS
-1.1. "Program" means Platform_Analysis_CoIP-MS-AP-MS: the source code in this repository, the packages and container
-     images published by the Author, the documentation and the configuration files that
-     accompany them.
-1.2. "Author" means Luiz Dione Barbosa De-Melo, who holds the rights to the Program.
-1.3. "Personal use" means use by a natural person, on their own equipment, with no economic
-     purpose and without providing a service to third parties.
-1.4. "Use in teaching" means use in teaching and learning activities — classes, courses,
-     training, workshops and demonstrations — by educational institutions and by their students
-     and faculty, including use by a student in coursework.
-1.5. "Use in research" means use that generates, processes or analyses data intended for
-     scientific investigation, including in a dissertation, thesis, research report, funding
-     application, preprint, article, abstract, poster, conference presentation or patent.
-1.6. "Commercial use" means use aimed, directly or indirectly, at economic gain, such as paid
-     services, consulting, analysis performed for a client, sale, rental, sublicensing, offering
-     as a service (SaaS), and use in business activity.
-
-2. FREE USES
-2.1. The Author grants a non-exclusive, royalty-free, worldwide, non-transferable and revocable
-     licence to download, install, run and read the Program for Personal use and for Use in
-     teaching, provided the authorship notices and this licence are kept.
-2.2. These uses require no prior notice to the Author.
-
-3. USE IN RESEARCH — REQUIRES PRIOR AUTHORIZATION
-3.1. Use in research is permitted only after PRIOR, EXPRESS AUTHORIZATION from the Author,
-     requested by e-mail to luiz.melo@ifrj.edu.br.
-3.2. The request must state who will use the Program, the institution, the purpose of the
-     research and the intended destination of the results.
-3.3. The authorization is personal, limited to the project described in the request, and does
-     not extend to other projects, groups or institutions. The Author may grant, deny or
-     condition it, including on forms of authorship credit, and may revoke it for breach of this
-     licence.
-3.4. Running the Program only to learn about or evaluate it, without generating research data or
-     results, is Personal use and requires no authorization.
-
-4. COMMERCIAL USE
-4.1. Commercial use is not permitted under this licence, under any circumstances.
-4.2. Those interested should contact the Author to negotiate a specific licence.
-
-5. GENERAL LIMITS
-5.1. Without the Author's written authorization, it is prohibited to: distribute copies of the
-     Program, in whole or in part; publish it in another repository, registry or application
-     store; modify, adapt, translate or create derivative works; reverse engineer it, except as
-     the law expressly allows; or remove or alter notices of authorship, licence or provenance.
-5.2. Installing, configuring and running the Program in one's own environment, as documented, is
-     not modification.
-5.3. This licence transfers neither ownership of the Program nor any trademark rights.
-
-6. CITATION
-6.1. Any work resulting from authorized Use in research must cite the Program as set out in the
-     CITATION.cff file in this repository, with its name, version and URL.
-
-7. USER DATA AND RESULTS
-7.1. The Program runs in the user's environment. Input data and the results produced belong to
-     whoever generated them; the Author neither collects nor accesses them.
-
-8. THIRD-PARTY COMPONENTS
-8.1. The Program depends on, and may include, third-party components, each under its own
-     licence, which prevails over this one as to those components. Attributions are in
-     THIRD_PARTY_NOTICES.md, where present, and in the files themselves.
-
-9. WARRANTIES AND LIABILITY
-9.1. THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
-     INCLUDING WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, OF ACCURACY OF RESULTS AND OF
-     NON-INFRINGEMENT.
-9.2. The Program is a research support tool. Interpreting the results, and any decision taken
-     from them, are the user's responsibility.
-9.3. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT LIABLE FOR DIRECT, INDIRECT OR
-     INCIDENTAL DAMAGES, OR FOR LOST PROFITS, ARISING FROM THE USE OR THE INABILITY TO USE THE
-     PROGRAM.
-
-10. TERM
-10.1. This licence is in force for as long as the user complies with it. Breach terminates it
-      automatically, and the user must then stop using the Program and delete any copies held.
-
-11. GOVERNING LAW
-11.1. The Program is protected by Brazilian Law no. 9.609/98 and Law no. 9.610/98. Brazilian law
-      applies, and the courts of the Judicial District of Rio de Janeiro, RJ, Brazil, have
-      jurisdiction.
-
-For authorizations and for commercial use, contact: luiz.melo@ifrj.edu.br
-
-===============================================================================
-  PARTE 2 — PORTUGUES (texto que prevalece)
+  PARTE 1 — PORTUGUÊS (texto que prevalece)
 ===============================================================================
 
-LICENÇA DE USO — Platform_Analysis_CoIP-MS-AP-MS
-Versão 1.0, novembro de 2026
+LICENÇA DE USO CIENTÍFICO — Platform_Analysis_CoIP-MS-AP-MS
+Versão 1.0, dezembro de 2026
 
 Copyright (c) 2026 Luiz Dione Barbosa De-Melo (De-Melo, L.D.B.)
 Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro (IFRJ), Brasil
@@ -130,54 +18,45 @@ ORCID 0000-0003-2445-9943 · luiz.melo@ifrj.edu.br
 https://github.com/luizdione/Platform_Analysis_CoIP-MS-AP-MS
 
 RESUMO (não substitui o texto abaixo)
-  • Uso pessoal e uso em ensino: livres, sem pedir nada.
-  • Uso em pesquisa: permitido mediante AUTORIZAÇÃO PRÉVIA do autor, por e-mail.
-  • Uso comercial: proibido.
-  • Redistribuir cópias, modificar ou criar obras derivadas: proibido.
-
-SUMMARY IN ENGLISH (the Portuguese text below prevails)
-  • Personal use and use in teaching: free of charge, no permission needed.
-  • Use in research: allowed only with the author's PRIOR WRITTEN AUTHORIZATION, by e-mail.
-  • Commercial use: not allowed.
-  • Redistribution, modification and derivative works: not allowed.
+  • Uso científico e em ensino: livre e gratuito, sem pedir autorização.
+  • Citação: OBRIGATÓRIA em todo artigo ou trabalho que use a plataforma.
+  • Uso ou reprodução comercial: proibido.
+  • Redistribuir cópias, modificar ou criar obras derivadas: só com autorização escrita.
 
 1. DEFINIÇÕES
-1.1. "Programa" é o Platform_Analysis_CoIP-MS-AP-MS: o código-fonte deste repositório, os pacotes e imagens de
-     contêiner publicados pelo autor, a documentação e os arquivos de configuração que os
-     acompanham.
-1.2. "Autor" é Luiz Dione Barbosa De-Melo, titular dos direitos sobre o Programa.
-1.3. "Uso pessoal" é o uso por uma pessoa física, em seus próprios equipamentos, sem fim
-     econômico e sem prestar serviço a terceiros.
-1.4. "Uso em ensino" é o uso em atividades de ensino e aprendizagem — aulas, disciplinas,
-     treinamentos, oficinas e demonstrações — por instituições de ensino e por seus
-     estudantes e docentes, incluindo o uso por estudante em trabalho de disciplina.
-1.5. "Uso em pesquisa" é o uso que gere, trate ou analise dados destinados a investigação
-     científica, inclusive em dissertação, tese, relatório de pesquisa, pedido de
-     financiamento, pré-print, artigo, resumo, pôster, apresentação em evento ou patente.
-1.6. "Uso comercial" é o uso que vise, direta ou indiretamente, vantagem econômica, tal
-     como prestação de serviço remunerado, consultoria, análise para cliente, venda,
-     aluguel, sublicenciamento, oferta como serviço (SaaS) e uso em atividade empresarial.
+1.1. "Programa" é o Platform_Analysis_CoIP-MS-AP-MS: o código-fonte deste repositório,
+     os pacotes e imagens de contêiner publicados pelo Autor, a documentação e os arquivos de
+     configuração que os acompanham.
+1.2. "Autor" é Luiz Dione Barbosa De-Melo.
+1.3. "Uso científico" é o uso que gere, trate ou analise dados destinados a investigação
+     científica, sem fim comercial, inclusive em dissertação, tese, relatório de pesquisa,
+     pedido de financiamento, pré-print, artigo, resumo, pôster e apresentação em evento.
+1.4. "Uso em ensino" é o uso, sem fim comercial, em aulas, disciplinas, treinamentos,
+     oficinas e demonstrações, por instituições de ensino, seus docentes e estudantes.
+1.5. "Uso comercial" é o uso ou a reprodução que vise, direta ou indiretamente, vantagem
+     econômica, tal como venda, aluguel, sublicenciamento, serviço remunerado, consultoria,
+     análise para cliente, oferta como serviço (SaaS), inclusão do Programa ou de partes dele
+     em produto pago e uso em atividade empresarial.
 
-2. USOS LIVRES
-2.1. O Autor concede licença não exclusiva, gratuita, mundial, intransferível e revogável
-     para baixar, instalar, executar e consultar o Programa em Uso pessoal e em Uso em
+2. USOS PERMITIDOS
+2.1. O Autor concede licença não exclusiva, gratuita, mundial e intransferível para baixar,
+     instalar, executar e consultar o Programa exclusivamente em Uso científico e em Uso em
      ensino, mantidos os avisos de autoria e esta licença.
-2.2. Esses usos não exigem comunicação prévia ao Autor.
+2.2. Esses usos não exigem autorização nem comunicação prévia ao Autor.
+2.3. Executar o Programa para conhecê-lo ou avaliá-lo, com vistas a esses usos, é permitido.
+2.4. Qualquer outro uso depende de autorização escrita do Autor.
 
-3. USO EM PESQUISA — DEPENDE DE AUTORIZAÇÃO PRÉVIA
-3.1. O Uso em pesquisa só é permitido após AUTORIZAÇÃO PRÉVIA E EXPRESSA do Autor,
-     solicitada por e-mail a luiz.melo@ifrj.edu.br.
-3.2. O pedido deve informar: quem usará o Programa, a instituição, o objetivo da pesquisa e
-     o destino pretendido dos resultados.
-3.3. A autorização é pessoal, limitada ao projeto descrito no pedido, e não se estende a
-     outros projetos, grupos ou instituições. O Autor pode concedê-la, negá-la ou
-     condicioná-la, inclusive a formas de reconhecimento de autoria, e pode revogá-la por
-     descumprimento desta licença.
-3.4. Executar o Programa apenas para conhecê-lo ou avaliá-lo, sem gerar dado ou resultado
-     de pesquisa, é Uso pessoal e não exige autorização.
+3. CITAÇÃO OBRIGATÓRIA
+3.1. Todo artigo, pré-print, tese, dissertação, resumo, pôster, relatório ou outro trabalho
+     que use o Programa, ou resultados produzidos com ele, deve citá-lo conforme o arquivo
+     CITATION.cff deste repositório, com nome, versão utilizada, URL e DOI, quando houver.
+3.2. A citação deve constar da lista de referências. Se as normas da publicação não o
+     permitirem, deve constar da seção de métodos.
+3.3. A citação do Programa não substitui a das ferramentas e bases de dados de terceiros
+     efetivamente usadas na análise.
 
 4. USO COMERCIAL
-4.1. O Uso comercial é proibido sob esta licença, em qualquer hipótese.
+4.1. O Uso comercial e a reprodução comercial são proibidos sob esta licença.
 4.2. Interessados devem procurar o Autor para negociar licença específica.
 
 5. LIMITES GERAIS
@@ -190,44 +69,140 @@ SUMMARY IN ENGLISH (the Portuguese text below prevails)
      documentação, não é modificação.
 5.3. Esta licença não cede a propriedade do Programa nem direitos de marca.
 
-6. CITAÇÃO
-6.1. Em qualquer trabalho que resulte de Uso em pesquisa autorizado, o Programa deve ser
-     citado conforme o arquivo CITATION.cff deste repositório, com nome, versão e URL.
+6. DADOS E RESULTADOS DO USUÁRIO
+6.1. Os dados de entrada e os resultados produzidos pertencem a quem os gerou.
 
-7. DADOS E RESULTADOS DO USUÁRIO
-7.1. O Programa é executado no ambiente do usuário. Os dados de entrada e os resultados
-     produzidos pertencem a quem os gerou, e o Autor não os coleta nem os acessa.
+7. COMPONENTES E DADOS DE TERCEIROS
+7.1. O Programa depende de, e pode incluir, componentes e dados de terceiros, cada um sob a
+     própria licença, que prevalece sobre esta quanto a eles. As
+     atribuições estão em THIRD_PARTY_NOTICES.md, quando houver, e nos próprios arquivos.
 
-8. COMPONENTES DE TERCEIROS
-8.1. O Programa depende de, e pode incluir, componentes de terceiros, cada um sob a própria
-     licença, que prevalece sobre esta quanto a esses componentes. As atribuições estão em
-     THIRD_PARTY_NOTICES.md, quando houver, e nos próprios arquivos.
-
-9. GARANTIAS E RESPONSABILIDADE
-9.1. O PROGRAMA É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER NATUREZA, EXPRESSA OU
+8. GARANTIAS E RESPONSABILIDADE
+8.1. O PROGRAMA É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER NATUREZA, EXPRESSA OU
      IMPLÍCITA, INCLUÍDAS AS DE ADEQUAÇÃO A UM FIM ESPECÍFICO, DE EXATIDÃO DOS RESULTADOS E
      DE NÃO VIOLAÇÃO DE DIREITOS.
-9.2. O Programa é ferramenta de apoio à pesquisa. A interpretação dos resultados e qualquer
+8.2. O Programa é ferramenta de apoio à pesquisa. A interpretação dos resultados e qualquer
      decisão tomada a partir deles são de responsabilidade do usuário.
-9.3. NA MÁXIMA EXTENSÃO PERMITIDA EM LEI, O AUTOR NÃO RESPONDE POR DANOS DIRETOS,
-     INDIRETOS, INCIDENTAIS OU LUCROS CESSANTES DECORRENTES DO USO OU DA IMPOSSIBILIDADE DE
-     USO DO PROGRAMA.
+8.3. NA MÁXIMA EXTENSÃO PERMITIDA EM LEI, O AUTOR NÃO RESPONDE POR DANOS DIRETOS, INDIRETOS,
+     INCIDENTAIS OU LUCROS CESSANTES DECORRENTES DO USO OU DA IMPOSSIBILIDADE DE USO DO
+     PROGRAMA.
 
-10. VIGÊNCIA
-10.1. Esta licença vigora enquanto o usuário a cumprir. O descumprimento a extingue de
-      pleno direito, e o usuário deve cessar o uso e apagar as cópias que detiver.
+9. VIGÊNCIA
+9.1. Esta licença vigora enquanto o usuário a cumprir. O descumprimento, inclusive a falta de
+     citação ou o Uso comercial, a extingue de pleno direito, e o usuário deve cessar o uso e
+     apagar as cópias que detiver.
 
-11. LEI APLICÁVEL
-11.1. O Programa é protegido pela Lei n. 9.609/98 e pela Lei n. 9.610/98. Aplica-se a lei
+10. LEI APLICÁVEL
+10.1. O Programa é protegido pela Lei n. 9.609/98 e pela Lei n. 9.610/98. Aplica-se a lei
       brasileira, e fica eleito o foro da Comarca do Rio de Janeiro, RJ, Brasil.
 
 Contato para autorizações e para uso comercial: luiz.melo@ifrj.edu.br
 
 ===============================================================================
+  PART 2 — ENGLISH (courtesy translation; the Portuguese text above prevails)
+===============================================================================
+
+SCIENTIFIC USE LICENCE — Platform_Analysis_CoIP-MS-AP-MS
+Version 1.0, December 2026
+
+SUMMARY (does not replace the terms below)
+  • Scientific use and use in teaching: free of charge, no permission needed.
+  • Citation: MANDATORY in every article or other work that uses the platform.
+  • Commercial use or commercial reproduction: not allowed.
+  • Redistribution, modification and derivative works: only with written authorization.
+
+1. DEFINITIONS
+1.1. "Program" means Platform_Analysis_CoIP-MS-AP-MS: the source code in this
+     repository, the packages and container images published by the Author, the documentation
+     and the configuration files that accompany them.
+1.2. "Author" means Luiz Dione Barbosa De-Melo.
+1.3. "Scientific use" means non-commercial use that generates, processes or analyses data
+     intended for scientific investigation, including in a dissertation, thesis, research
+     report, funding application, preprint, article, abstract, poster or conference
+     presentation.
+1.4. "Use in teaching" means non-commercial use in classes, courses, training, workshops and
+     demonstrations by educational institutions, their faculty and students.
+1.5. "Commercial use" means use or reproduction aimed, directly or indirectly, at economic
+     gain, such as sale, rental, sublicensing, paid services, consulting, analysis performed
+     for a client, offering as a service (SaaS), inclusion of the Program or parts of it in a
+     paid product, and use in business activity.
+
+2. PERMITTED USES
+2.1. The Author grants a non-exclusive, royalty-free, worldwide, non-transferable licence to
+     download, install, run and read the Program exclusively for Scientific use and Use in
+     teaching, provided the authorship notices and this licence are kept.
+2.2. These uses require neither authorization from nor prior notice to the Author.
+2.3. Running the Program to learn about or evaluate it, with a view to those uses, is allowed.
+2.4. Any other use requires the Author's written authorization.
+
+3. MANDATORY CITATION
+3.1. Every article, preprint, thesis, dissertation, abstract, poster, report or other work
+     that uses the Program, or results produced with it, must cite it as set out in the
+     CITATION.cff file in this repository, with its name, the version used, the URL and the
+     DOI, where there is one.
+3.2. The citation must appear in the reference list. If the publication's rules do not allow
+     it, it must appear in the methods section.
+3.3. Citing the Program does not replace citing the third-party tools and databases actually
+     used in the analysis.
+
+4. COMMERCIAL USE
+4.1. Commercial use and commercial reproduction are prohibited under this licence.
+4.2. Those interested should contact the Author to negotiate a specific licence.
+
+5. GENERAL LIMITS
+5.1. Without the Author's written authorization, it is prohibited to: distribute copies of the
+     Program, in whole or in part; publish it in another repository, registry or application
+     store; modify, adapt, translate or create derivative works; reverse engineer it, except as
+     the law expressly allows; or remove or alter notices of authorship, licence or provenance.
+5.2. Installing, configuring and running the Program in one's own environment, as documented,
+     is not modification.
+5.3. This licence transfers neither ownership of the Program nor any trademark rights.
+
+6. USER DATA AND RESULTS
+6.1. Input data and the results produced belong to whoever generated them.
+
+7. THIRD-PARTY COMPONENTS AND DATA
+7.1. The Program depends on, and may include, third-party components and data, each under its
+     own licence, which prevails over this one with respect to them. Attributions are
+     in THIRD_PARTY_NOTICES.md, where present, and in the files themselves.
+
+8. WARRANTIES AND LIABILITY
+8.1. THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, OF ACCURACY OF RESULTS AND OF
+     NON-INFRINGEMENT.
+8.2. The Program is a research support tool. Interpreting the results, and any decision taken
+     from them, are the user's responsibility.
+8.3. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT LIABLE FOR DIRECT, INDIRECT OR
+     INCIDENTAL DAMAGES, OR FOR LOST PROFITS, ARISING FROM THE USE OR THE INABILITY TO USE THE
+     PROGRAM.
+
+9. TERM
+9.1. This licence is in force for as long as the user complies with it. Breach, including
+     failure to cite or Commercial use, terminates it automatically, and the user must then
+     stop using the Program and delete any copies held.
+
+10. GOVERNING LAW
+10.1. The Program is protected by Brazilian Law no. 9.609/98 and Law no. 9.610/98. Brazilian
+      law applies, and the courts of the Judicial District of Rio de Janeiro, RJ, Brazil, have
+      jurisdiction.
+
+For authorizations and for commercial use, contact: luiz.melo@ifrj.edu.br
+
+===============================================================================
+NOTA SOBRE A LICENÇA ANTERIOR
+A licença própria publicada em novembro de 2026 exigia autorização prévia, por e-mail, para uso
+em pesquisa. Essa exigência foi retirada em dezembro de 2026: quem recebeu o Programa com o texto
+anterior pode usá-lo nos termos acima.
+
+NOTE ON THE PREVIOUS LICENCE
+The author's own licence published in November 2026 required prior authorization, by e-mail, for
+use in research. That requirement was removed in December 2026: anyone who received the Program
+with the previous text may use it under the terms above.
+===============================================================================
 NOTE ON THE PREVIOUS LICENCE (MIT)
 
-Until November 2026 this program was released under the MIT licence. The licence
-above applies from version 1.0.0 onwards and to later versions.
+Until November 2026 this program was released under the MIT licence. Version
+1.0.0 changed it to the author's own licence, revised in December 2026 (see above).
 
 This does NOT revoke the MIT grant for what had already been published: anyone
 who obtained a copy while it was under MIT keeps the rights MIT granted them over
@@ -237,8 +212,8 @@ that follow.
 
 NOTA HISTORICA SOBRE A LICENCA ANTERIOR (MIT)
 
-Ate novembro de 2026 este programa foi publicado sob a licenca MIT. A licenca
-acima passa a valer a partir da versao 1.0.0 e vale para as versoes futuras.
+Ate novembro de 2026 este programa foi publicado sob a licenca MIT. A versao
+1.0.0 trocou-a pela licenca propria do autor, revista em dezembro de 2026 (acima).
 
 Isso NAO revoga a MIT para o que ja havia sido publicado: quem obteve uma copia
 do programa enquanto ela estava sob MIT continua com os direitos que a MIT lhe

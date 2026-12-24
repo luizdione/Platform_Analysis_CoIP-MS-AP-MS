@@ -4,6 +4,15 @@ Notable changes to **Platform_Analysis_CoIP-MS-AP-MS**. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Licence:** research use no longer requires prior authorisation. Scientific and
+  teaching use is free, with **mandatory citation**; commercial use, redistribution
+  and modification remain restricted. The change also covers copies of 1.0.x already
+  published, including the container image. No change to the code or the results.
+
 ## [1.0.2] - 2026-11-09
 
 Documentation only, again: no change to the code, the pipeline or the results.

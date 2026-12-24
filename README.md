@@ -208,30 +208,28 @@ Developed and tested on Windows 11 + WSL2 and on Linux.
 
 ## Licence
 
-**The licence changed in version 1.0.0.** See [`LICENSE`](LICENSE) for the terms
-that apply.
+**Free for scientific and teaching use, with mandatory citation.** See
+[`LICENSE`](LICENSE) for the terms that apply.
 
 | Use | Condition |
 |---|---|
-| **Personal** (on your machine, no economic purpose) | Free, no need to ask |
+| **Scientific** (thesis, article, preprint, poster, research project) | Free, no need to ask. **Citation is mandatory** |
 | **Teaching** (classes, courses, training, student coursework) | Free, no need to ask |
-| **Research** (generating/analysing data for a thesis, article, preprint, poster, project) | **Only with the author's prior authorisation, by e-mail:** luiz.melo@ifrj.edu.br |
-| **Commercial** (paid services, consulting, SaaS, business use) | Not allowed — contact the author for a specific licence |
+| **Commercial** (paid services, consulting, SaaS, business use) | Not allowed — contact the author for a specific licence: luiz.melo@ifrj.edu.br |
 | **Redistribution, modification, derivative works** | Not allowed without written authorisation |
 
-Running the platform merely to get to know or evaluate it, without producing
-research results, counts as personal use and does **not** require authorisation.
+Since December 2026, research use no longer requires prior authorisation. Copies
+that still carry the November 2026 text, including the 1.0.2 container image, may
+be used under these terms.
 
-The `LICENSE` file is **bilingual**: an English translation followed by the
-Portuguese text. **In case of any divergence, the Portuguese text prevails** — it
-is the version the author adopted, it refers to Brazilian Law no. 9.609/98 and no.
-9.610/98 and elects the courts of Rio de Janeiro, and it is the text published
-with version 1.0.0.
+The `LICENSE` file is **bilingual**: the Portuguese text comes first and
+**prevails in case of any divergence**; the English text is a courtesy
+translation.
 
 ### About the previous MIT licence
 
-Up to version 1.0.0 this platform was released under **MIT**. The new licence
-applies **from that version onwards** and **does not revoke the MIT grant for what
+Before version 1.0.0 this platform was released under **MIT**. The author's own
+licence applies **from version 1.0.0 onwards** and **does not revoke the MIT grant for what
 was already published**: anyone who obtained a copy while it was under MIT keeps,
 over **that copy**, all the rights MIT granted — including using, modifying and
 redistributing it. A licence already granted is not withdrawn.
@@ -244,6 +242,9 @@ own licences, which **prevail** over this one with respect to them. See
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## How to cite
+
+Citation is **mandatory** in any work that uses this platform or results produced
+with it.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24063134.svg)](https://doi.org/10.5281/zenodo.24063134)
 

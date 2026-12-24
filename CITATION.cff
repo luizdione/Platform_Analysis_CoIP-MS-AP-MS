@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the fields below."
+message: "Citation is mandatory in any work that uses this platform (see LICENSE). Please cite it using the fields below."
 title: "Platform_Analysis_CoIP-MS-AP-MS"
 abstract: >-
   A local platform (browser + Docker) for CoIP-MS / AP-MS analysis and

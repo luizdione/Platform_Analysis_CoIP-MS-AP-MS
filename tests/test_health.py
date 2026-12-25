@@ -11,7 +11,7 @@ def _env(monkeypatch, tmp_path):
     monkeypatch.delenv("BONDER_REDIS_URL", raising=False)
 
 
-def test_full_report_structure(tmp_path, monkeypatch):
+def test_full_report_structure(tmp_path, monkeypatch, cpu_fingido):
     _env(monkeypatch, tmp_path)
     from bonder.web import health
     r = health.full_report()
@@ -21,8 +21,8 @@ def test_full_report_structure(tmp_path, monkeypatch):
     # nucleo (numpy/pandas/pyarrow/networkx/yaml/requests/flask) presente no ambiente de teste
     assert r["overall"] == "ok", r["core_missing"]
     assert "NCAP_vs_CTRL" in r["config"]["contrasts"]
-    # sem GPU no CI
-    assert r["gpu"]["device"]["device"] == "cpu"
+    # o relatorio repete o veredito da sonda, seja qual for a maquina
+    assert r["gpu"]["device"]["device"] == cpu_fingido.device
     # ferramentas externas ausentes no CI, mas listadas
     assert any(t["name"] == "SAINTexpress-int" for t in r["tools"])
 

@@ -2,7 +2,9 @@ name: tests
 
 on:
   push:
-    branches: [main]
+    # `manutencao/**` tambem: branch sem gatilho nao e testada, e o trabalho
+    # so seria conferido depois do merge.
+    branches: [main, "manutencao/**"]
   pull_request:
   workflow_dispatch:
 

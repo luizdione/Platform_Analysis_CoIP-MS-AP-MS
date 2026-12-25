@@ -29,8 +29,11 @@ sources:
     # id <-> gene <-> xrefs table (for crosswalks):
     tsv_url: "https://rest.uniprot.org/uniprotkb/stream?format=tsv&fields=accession,gene_primary,gene_synonym,protein_name,xref_string,xref_biogrid&query=%28reviewed%3Atrue%29+AND+%28organism_id%3A10090%29"
     include_trembl: false            # include unreviewed entries (TrEMBL)?
-    # sha256 pinned from the reused proteome (release 2024_06, 17267 sequences,
-    # downloaded 2026-07-02). The downloader reuses the cache if this hash matches.
+    # This REST stream always serves the CURRENT release, so the hashes below cannot gate
+    # the download: they record the proteome actually used in the published analysis
+    # (release 2024_06, 17267 sequences, downloaded 2026-07-02) and validate a cached copy.
+    # With moving_source, a mismatch warns and reports the release in use instead of failing.
+    moving_source: true
     sha256_fasta: "a103a735db36b1d8e087d6040fa61cb02b56ca04656ab72de35dd21ee93631e0"
     sha256_tsv: "f0cb728fbf0e9b5e82b260deeb4011ff8126e416352db69c01ee981d4589fafb"
 

@@ -62,18 +62,24 @@ class Downloader:
         dest_rel: str,
         expected_sha256: Optional[str] = None,
         retries: int = 4,
+        moving_source: bool = False,
     ) -> Path:
         """Baixa `url` para `dest_rel` (relativo ao cache) de forma verificada.
 
         Se o arquivo ja existe e o sha256 confere (ou nao ha esperado), reusa.
         Em modo offline, exige que ja esteja em cache.
+
+        `moving_source=True` marca endereco que serve sempre a versao corrente (o stream do
+        UniProt, por exemplo): ali o sha esperado descreve o arquivo usado na analise
+        publicada e nao pode reprovar o download, senao instalacao nova nunca sincroniza.
+        O sha obtido fica no registry e quem chamou compara para avisar.
         """
         dest = self.root / dest_rel
         dest.parent.mkdir(parents=True, exist_ok=True)
 
         if dest.exists():
             got = sha256_of(dest)
-            if expected_sha256 and got != expected_sha256:
+            if expected_sha256 and got != expected_sha256 and not moving_source:
                 raise ValueError(
                     "Checksum divergente para %s em cache (esperado %s, obtido %s). "
                     "Remova o arquivo e re-sincronize." % (name, expected_sha256, got)
@@ -98,7 +104,7 @@ class Downloader:
                             if block:
                                 fh.write(block)
                 got = sha256_of(tmp)
-                if expected_sha256 and got != expected_sha256:
+                if expected_sha256 and got != expected_sha256 and not moving_source:
                     tmp.unlink(missing_ok=True)
                     raise ValueError(
                         "Checksum divergente ao baixar %s (esperado %s, obtido %s)."

@@ -12,7 +12,8 @@ Fluxo por contraste (isca vs controle):
   7. montagem       report.assemble_interactors (ranqueia por BFDR/FDR)
   8. anotacao+rede  annotate + network
   9. saidas         TSV, volcano, graphml/cytoscape json, results.json
- 10. manifesto      manifest.json (versoes, ferramentas, device, checksums)
+ 10. manifesto      manifest.json (versoes, ferramentas, device, checksums,
+                    limiares); existe desde o inicio, com status running/completed/failed
 
 Etapas cujas ferramentas externas faltam (SAINT/R/GPU) sao PULADAS com registro
 explicito no manifesto - o pipeline nunca finge cobertura que nao teve.
@@ -22,6 +23,7 @@ from __future__ import annotations
 import json
 import platform
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -30,8 +32,15 @@ from bonder.config import BonderConfig, load_config
 from bonder.io import load_search_output
 from bonder.stats import qc
 from bonder.db import crapome
+from bonder.db.downloader import sha256_of
 from bonder.db.uniprot import MouseReference
 from bonder.pipeline import report
+
+
+# Limiares do DEP/limma. Ficam aqui, e nao nos defaults de run_dep, para que o valor
+# usado, o desenhado no volcano e o gravado no manifesto sejam sempre o mesmo.
+DEP_ALPHA = 0.05
+DEP_LFC = 1.0
 
 
 def _tool_available(name: str) -> bool:
@@ -74,6 +83,24 @@ def _load_reference_edges(cfg, keep=None):
     return pd.concat(parts, ignore_index=True) if len(parts) > 1 else parts[0]
 
 
+def _file_record(path) -> Optional[Dict[str, Any]]:
+    """Caminho, tamanho e sha256 de um arquivo de entrada (None se nao informado).
+
+    Arquivo ausente ou diretorio nao tem hash: sha256 sai None, e quem reprova a
+    entrada e a ingesta, com a mensagem dela.
+    """
+    if path is None:
+        return None
+    p = Path(path)
+    if not p.is_file():
+        return {"path": str(path), "bytes": None, "sha256": None}
+    return {"path": str(path), "bytes": p.stat().st_size, "sha256": sha256_of(p)}
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 def run_pipeline(
     input_path,
     contrast: Dict[str, Any],
@@ -82,19 +109,72 @@ def run_pipeline(
     report_tsv=None,
     enable_gpu_esm2: bool = False,
 ) -> Path:
-    """Executa o pipeline para um contraste. Retorna o diretorio da corrida."""
+    """Executa o pipeline para um contraste. Retorna o diretorio da corrida.
+
+    O manifesto e gravado antes da primeira etapa e regravado a cada uma: corrida que
+    cai no meio deixa registrado com que entrada rodou, ate onde foi e por que parou.
+    """
+    from bonder.gpu.detect import probe
     cfg = cfg or load_config()
     run_dir = cfg.run_path(run_id)
+    run_dir.mkdir(parents=True, exist_ok=True)
     steps: List[Dict[str, Any]] = []
+    manifest: Dict[str, Any] = {
+        "status": "running",
+        "started_at": _utc_now(),
+        "finished_at": None,
+        "bonder_version": __version__,
+        "python": sys.version.split()[0],
+        "platform": platform.platform(),
+        "input": str(input_path),
+        "input_files": {"search_output": _file_record(input_path),
+                        "report_tsv": _file_record(report_tsv)},
+        "contrast": contrast,
+        "parameters": {"dep": {"alpha": DEP_ALPHA, "lfc": DEP_LFC}},
+        "tools": {
+            "SAINTexpress-int": _tool_available("SAINTexpress-int"),
+            "Rscript": _tool_available("Rscript"),
+            "diann": _tool_available("diann"),
+            "colabfold_batch": _tool_available("colabfold_batch"),
+        },
+        "device": probe().to_dict(),
+        "provenance": None,
+        "steps": steps,
+    }
+
+    def save_manifest():
+        # troca atomica: quem le durante a corrida nunca ve um JSON pela metade
+        tmp = run_dir / "manifest.json.tmp"
+        tmp.write_text(json.dumps(manifest, indent=2, ensure_ascii=True), encoding="utf-8")
+        tmp.replace(run_dir / "manifest.json")
+
+    save_manifest()
+    try:
+        _run_steps(input_path, contrast, run_id, cfg, report_tsv, run_dir, manifest, save_manifest)
+    except BaseException as e:  # inclui Ctrl+C: interrompida tambem nao pode ficar "running"
+        manifest.update(status="failed", finished_at=_utc_now(),
+                        error="%s: %s" % (type(e).__name__, e))
+        save_manifest()
+        raise
+    manifest.update(status="completed", finished_at=_utc_now())
+    save_manifest()
+    return run_dir
+
+
+def _run_steps(input_path, contrast, run_id, cfg, report_tsv, run_dir, manifest, save_manifest) -> None:
+    """As etapas 1 a 9. Cada log_step regrava o manifesto."""
+    steps = manifest["steps"]
 
     def log_step(name, status, **extra):
         steps.append({"step": name, "status": status, **extra})
+        save_manifest()
 
     # 1) ingesta ------------------------------------------------------------
     baits_cfg = cfg.baits
     samples_cfg = cfg.samples.get("samples", [])
     ds = load_search_output(input_path, samples_cfg=samples_cfg, baits_cfg=baits_cfg,
                             report_tsv=report_tsv)
+    manifest["provenance"] = ds.provenance
     ds.to_parquet(run_dir / "dataset")
     log_step("ingest", "ok", **ds.summary())
 
@@ -153,7 +233,7 @@ def run_pipeline(
     dep_inputs = prepare.write_dep_inputs(clean, contrast, dep_dir)
     if _tool_available("Rscript"):
         try:
-            out_tsv = runner.run_dep(dep_inputs, dep_dir)
+            out_tsv = runner.run_dep(dep_inputs, dep_dir, alpha=DEP_ALPHA, lfc=DEP_LFC)
             dep_df = runner.parse_dep_results(out_tsv, contrast["test"], contrast["control"])
             log_step("dep", "ok", n_significant=int(dep_df.get("significant", []).sum()) if dep_df is not None else 0)
         except Exception as e:
@@ -186,7 +266,7 @@ def run_pipeline(
              reference_edges=n_ref)
 
     # 9) figuras + results.json -------------------------------------------
-    volcano = report.volcano_plot(dep_df, run_dir / "volcano.png")
+    volcano = report.volcano_plot(dep_df, run_dir / "volcano.png", alpha=DEP_ALPHA, lfc=DEP_LFC)
     payload = {
         "run_id": run_id,
         "contrast": contrast,
@@ -202,26 +282,3 @@ def run_pipeline(
         },
     }
     report.write_results_json(run_dir, payload)
-
-    # 10) manifesto de reprodutibilidade ----------------------------------
-    from bonder.gpu.detect import probe
-    manifest = {
-        "bonder_version": __version__,
-        "python": sys.version.split()[0],
-        "platform": platform.platform(),
-        "input": str(input_path),
-        "contrast": contrast,
-        "tools": {
-            "SAINTexpress-int": _tool_available("SAINTexpress-int"),
-            "Rscript": _tool_available("Rscript"),
-            "diann": _tool_available("diann"),
-            "colabfold_batch": _tool_available("colabfold_batch"),
-        },
-        "device": probe().to_dict(),
-        "provenance": ds.provenance,
-        "steps": steps,
-    }
-    (run_dir / "manifest.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=True), encoding="utf-8"
-    )
-    return run_dir

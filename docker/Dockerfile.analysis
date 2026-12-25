@@ -50,7 +50,7 @@ RUN Rscript -e 'stopifnot(requireNamespace("DEP"), requireNamespace("limma"))' \
     && (command -v SAINTexpress-int && echo "SAINTexpress OK" \
         || echo "AVISO: SAINTexpress-int ausente; etapa SAINT sera pulada em runtime.")
 
-ENV BONDER_DATA_ROOT=/data BONDER_RUNS_DIR=/runs
+ENV BONDER_DATA_ROOT=/data BONDER_RUNS_DIR=/runs BONDER_INPUTS_DIR=/inputs
 EXPOSE 8080
 # default: the web dashboard (overridden to 'worker' in the compose file)
 CMD ["gunicorn", "-b", "0.0.0.0:8080", "-w", "2", "-t", "600", "bonder.web.app:create_app()"]

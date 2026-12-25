@@ -32,29 +32,37 @@ def cmd_db_sync(args) -> int:
     dl = Downloader(cfg.data_root, offline=cfg.offline)
     sources = cfg.databases.get("sources", {})
     biogrid = sources.get("biogrid_mouse", {})
+    uni = sources.get("uniprot_mouse", {})
+    # uniprot_mouse: a URL e um stream que entrega sempre a release corrente (moving_source),
+    # logo o sha fixo descreve o que foi usado na analise, nao o que vai chegar agora.
+    uni_movel = bool(uni.get("moving_source"))
     plan = [
-        ("uniprot_fasta", sources.get("uniprot_mouse", {}).get("fasta_url"), "uniprot/mouse.fasta",
-         sources.get("uniprot_mouse", {}).get("sha256_fasta")),
-        ("uniprot_idmap", sources.get("uniprot_mouse", {}).get("tsv_url"), "uniprot/mouse_idmap.tsv",
-         sources.get("uniprot_mouse", {}).get("sha256_tsv")),
+        ("uniprot_fasta", uni.get("fasta_url"), "uniprot/mouse.fasta",
+         uni.get("sha256_fasta"), uni_movel),
+        ("uniprot_idmap", uni.get("tsv_url"), "uniprot/mouse_idmap.tsv",
+         uni.get("sha256_tsv"), uni_movel),
         ("string_links", sources.get("string_mouse", {}).get("links_url"),
-         "string/10090.links.txt.gz", sources.get("string_mouse", {}).get("sha256_links")),
+         "string/10090.links.txt.gz", sources.get("string_mouse", {}).get("sha256_links"), False),
         ("string_aliases", sources.get("string_mouse", {}).get("aliases_url"),
-         "string/10090.aliases.txt.gz", sources.get("string_mouse", {}).get("sha256_aliases")),
+         "string/10090.aliases.txt.gz", sources.get("string_mouse", {}).get("sha256_aliases"), False),
         # BioGRID: pacote .zip multi-organismo; abaixo extraimos so o arquivo do camundongo.
-        ("biogrid_zip", biogrid.get("url"), "biogrid/organism.tab3.zip", biogrid.get("sha256")),
+        ("biogrid_zip", biogrid.get("url"), "biogrid/organism.tab3.zip", biogrid.get("sha256"), False),
         ("contaminants", sources.get("contaminants", {}).get("url"), "contaminants/crap.fasta",
-         sources.get("contaminants", {}).get("sha256")),
+         sources.get("contaminants", {}).get("sha256"), False),
     ]
     ok = 0
-    for name, url, dest, sha in plan:
+    for name, url, dest, sha, movel in plan:
         if not url:
             print("[skip] %s: url nao definida" % name)
             continue
         try:
-            p = dl.fetch(name, url, dest, expected_sha256=sha)
+            p = dl.fetch(name, url, dest, expected_sha256=sha, moving_source=movel)
             print("[ok]   %s -> %s" % (name, p))
             ok += 1
+            obtido = (dl.registry.get(name) or {}).get("sha256")
+            if movel and sha and obtido and obtido != sha:
+                print("[aviso] %s: a fonte entregou outra release (sha %s, esperado %s da "
+                      "analise publicada). Registre o sha novo ao publicar." % (name, obtido, sha))
             if name == "biogrid_zip":
                 # extrai o tab3 do Mus musculus de dentro do pacote multi-organismo
                 org_file = biogrid.get("organism_file")
@@ -67,7 +75,9 @@ def cmd_db_sync(args) -> int:
         except Exception as e:
             print("[erro] %s: %s" % (name, e))
     print("Sincronizacao: %d/%d fontes prontas em %s" % (ok, len(plan), cfg.data_root))
-    return 0 if ok else 1
+    # sai diferente de zero quando QUALQUER fonte falta: antes bastava uma para sair 0, e um
+    # banco incompleto parecia sucesso.
+    return 0 if ok == len(plan) else 1
 
 
 def cmd_baits_check(args) -> int:

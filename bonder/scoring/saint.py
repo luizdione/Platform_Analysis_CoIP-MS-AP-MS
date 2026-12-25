@@ -123,9 +123,10 @@ def run_saintexpress(
     exe = shutil.which(binary)
     if exe is None:
         raise FileNotFoundError(
-            "Binario %r nao encontrado. SAINTexpress roda no conteiner de scoring; "
-            "para rodar localmente compile de https://github.com/rachelpetit/SAINTexpress "
-            "ou use 'docker compose run scoring'. Os inputs ja foram gerados em %s."
+            "Binario %r nao encontrado. Os inputs ja foram gerados em %s: o SAINT pode rodar "
+            "depois. Compile de https://github.com/rachelpetit/SAINTexpress e deixe o "
+            "executavel em vendor/bin/ (o compose o monta em /opt/bonder/bin, que esta no "
+            "PATH do conteiner)."
             % (binary, out_dir)
         )
     cmd = [exe, str(inputs["interaction"]), str(inputs["prey"]), str(inputs["bait"])]

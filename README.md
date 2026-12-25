@@ -97,7 +97,8 @@ docker compose -f docker/docker-compose.yml up --build
 #    -> open http://localhost:8080
 
 # With an NVIDIA GPU (requires the NVIDIA Container Toolkit):
-docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml up --build
+docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml \
+  --profile gpu up --build   # the gpu service is behind a profile: without it nothing GPU starts
 ```
 
 Put your search outputs in `./inputs`. In the dashboard: give the path

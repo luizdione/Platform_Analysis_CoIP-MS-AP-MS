@@ -31,7 +31,7 @@ If all you have are the raw files:
   Inside the GPU container:
   ```bash
   docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml \
-    run --rm gpu python -m bonder.gpu.tools   # DIA-NN/rescoring wrappers
+    --profile gpu run --rm gpu bash   # then call the wrappers in bonder.gpu.tools from python
   ```
 
 Put the output in `./inputs/`.

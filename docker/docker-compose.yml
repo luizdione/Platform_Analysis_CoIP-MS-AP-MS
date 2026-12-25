@@ -7,7 +7,8 @@
 # To enable an NVIDIA GPU, overlay docker-compose.gpu.yml:
 #   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
 #
-# Put your search outputs in ./inputs (mounted at /inputs in the containers).
+# Put your search outputs in the repository's ./inputs (mounted at /inputs in the
+# containers). The paths below are relative to THIS file, which lives in docker/.
 # =============================================================================
 name: bonder
 
@@ -32,10 +33,11 @@ services:
       BONDER_DATA_ROOT: /data
       BONDER_RUNS_DIR: /runs
     ports:
-      - "8080:8080"
+      # loopback only: the dashboard has no authentication and accepts any container path
+      - "127.0.0.1:8080:8080"
     volumes:
-      - ./inputs:/inputs
-      - ./vendor/bin:/opt/bonder/bin    # hatch for a manual SAINTexpress-int (optional)
+      - ../inputs:/inputs
+      - ../vendor/bin:/opt/bonder/bin   # hatch for a manual SAINTexpress-int (optional)
       - bonder-data:/data
       - bonder-runs:/runs
     depends_on:
@@ -58,8 +60,8 @@ services:
       BONDER_DATA_ROOT: /data
       BONDER_RUNS_DIR: /runs
     volumes:
-      - ./inputs:/inputs
-      - ./vendor/bin:/opt/bonder/bin    # hatch for a manual SAINTexpress-int (optional)
+      - ../inputs:/inputs
+      - ../vendor/bin:/opt/bonder/bin   # hatch for a manual SAINTexpress-int (optional)
       - bonder-data:/data
       - bonder-runs:/runs
     depends_on:

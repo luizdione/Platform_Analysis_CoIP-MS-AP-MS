@@ -6,6 +6,14 @@ Notable changes to **Platform_Analysis_CoIP-MS-AP-MS**. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- `manifest.json` now records the **SHA-256 and size of the input files**, the
+  DEP/limma thresholds actually used (`alpha`, `lfc`), start and finish times, and a
+  `status` (`running`, `completed`, `failed`). It is written before the first step and
+  updated after each one, so an interrupted run still says what it was given, how far
+  it got and why it stopped. Thresholds and results are unchanged.
+
 ### Changed
 
 - **Licence:** research use no longer requires prior authorisation. Scientific and

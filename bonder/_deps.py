@@ -46,7 +46,7 @@ def ensure(packages, *, hint=None):
                        check=False)
         return True
     msg = ("Dependencia(s) ausente(s): " + ", ".join(packages) +
-           ". Instale o ambiente do projeto: 'pip install -r bonder/requirements.txt' "
+           ". Instale o ambiente do projeto: 'pip install -r requirements.txt' "
            "ou crie o ambiente conda do projeto (conda env create -f environment.yml). "
            "Para auto-instalar em runtime defina BONDER_AUTO_PIP=1.")
     if hint:

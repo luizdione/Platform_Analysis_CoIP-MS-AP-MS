@@ -26,7 +26,7 @@ def _write_maxquant_full(path):
     pd.DataFrame(cols).to_csv(path, sep="\t", index=False)
 
 
-def test_pipeline_end_to_end(tmp_path, monkeypatch):
+def test_pipeline_end_to_end(tmp_path, monkeypatch, cpu_fingido):
     monkeypatch.setenv("BONDER_CONFIG_DIR", str(PROJECT_ROOT / "config"))
     monkeypatch.setenv("BONDER_RUNS_DIR", str(tmp_path / "runs"))
     monkeypatch.setenv("BONDER_DATA_ROOT", str(tmp_path / "data"))
@@ -48,7 +48,7 @@ def test_pipeline_end_to_end(tmp_path, monkeypatch):
 
     manifest = json.loads((run_dir / "manifest.json").read_text())
     assert manifest["provenance"]["engine"] == "maxquant"
-    assert manifest["device"]["device"] == "cpu"  # sem GPU no CI
+    assert manifest["device"]["device"] == cpu_fingido.device  # o manifesto repete a sonda
     steps = {s["step"]: s["status"] for s in manifest["steps"]}
     assert steps["saint"] in ("pulado", "erro")  # binario ausente
     assert steps["dep"] in ("pulado", "erro")     # Rscript ausente

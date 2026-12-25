@@ -31,7 +31,7 @@ RUN pip install --no-deps -e .
 # Example (uncomment and adjust the version/licence):
 # COPY vendor/diann /usr/local/bin/diann
 
-ENV BONDER_DATA_ROOT=/data BONDER_RUNS_DIR=/runs
+ENV BONDER_DATA_ROOT=/data BONDER_RUNS_DIR=/runs BONDER_INPUTS_DIR=/inputs
 # validate the device (must never fail; falls back to CPU with no GPU)
 RUN python -c "from bonder.gpu.detect import probe; print(probe().to_dict())" || true
 CMD ["python", "-c", "from bonder.gpu.detect import probe; print(probe().to_dict())"]

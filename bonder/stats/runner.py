@@ -28,9 +28,9 @@ def _rscript() -> str:
     exe = shutil.which("Rscript")
     if exe is None:
         raise FileNotFoundError(
-            "Rscript nao encontrado. A estatistica gold-standard (DEP/limma/MSstats) "
-            "roda no conteiner de estatistica: use 'docker compose run stats' ou "
-            "instale R + Bioconductor (DEP, limma, MSstats)."
+            "Rscript nao encontrado. A imagem de analise ja traz R + Bioconductor: rode pelo "
+            "conteiner (docker compose -f docker/docker-compose.yml run --rm worker ...) "
+            "ou instale R com DEP, limma e MSstats nesta maquina."
         )
     return exe
 
